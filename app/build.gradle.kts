@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.spacejump.app"
-        minSdk = 30
+        minSdk = 24
         targetSdk = 35
         versionCode = 100 + (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
         versionName = "1.0.${System.getenv("GITHUB_RUN_NUMBER") ?: "0"}"

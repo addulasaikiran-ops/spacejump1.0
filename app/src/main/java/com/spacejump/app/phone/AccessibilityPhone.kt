@@ -9,6 +9,7 @@ import android.graphics.Bitmap
 import android.graphics.Path
 import android.graphics.Rect
 import android.os.Bundle
+import android.os.Build
 import android.os.SystemClock
 import android.view.Display
 import android.view.WindowManager
@@ -494,10 +495,13 @@ class AccessibilityPhone(
     private class ShotFailed(code: Int) : Exception("Screenshot failed ($code)")
 
     private suspend fun shot(size: Rect): ByteArray? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         for (attempt in 1..3) {
             val wait = SHOT_GAP_MS - (SystemClock.elapsedRealtime() - lastShotAt)
             if (wait > 0) delay(wait)
             checkWindows()
+            // Accessibility screenshots were added in Android 11 (API 30).
+            // On older devices, continue with the accessibility node tree only.
             val bitmap = try {
                 grab()
             } catch (e: ShotFailed) {
