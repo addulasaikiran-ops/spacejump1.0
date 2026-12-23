@@ -80,7 +80,6 @@ class SpaceJumpService : AccessibilityService() {
         if (Build.VERSION.SDK_INT >= 33) {
             registerReceiver(stopReceiver, IntentFilter(ACTION_STOP), Context.RECEIVER_NOT_EXPORTED)
         } else {
-            @Suppress("DEPRECATION")
             registerReceiver(stopReceiver, IntentFilter(ACTION_STOP))
         }
         if (protectedAppVisible()) turnOffAccess()
