@@ -7,8 +7,8 @@
 <p align="center"><b>Talk to your Android phone. It taps, types and scrolls for you.</b></p>
 
 <p align="center">
-  <a href="https://github.com/ManiraM-1/spacejump/releases/latest"><img alt="Download the latest APK" src="https://img.shields.io/badge/download-latest%20APK-9BEA2E?style=for-the-badge&logo=android&logoColor=white"></a>
-  <a href="https://github.com/ManiraM-1/spacejump/actions/workflows/build-apk.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/ManiraM-1/spacejump/build-apk.yml?branch=main&label=build&style=for-the-badge"></a>
+  <a href="https://github.com/addulasaikiran-ops/spacejump1.0/releases/latest"><img alt="Download the latest APK" src="https://img.shields.io/badge/download-latest%20APK-9BEA2E?style=for-the-badge&logo=android&logoColor=white"></a>
+  <a href="https://github.com/addulasaikiran-ops/spacejump1.0/actions/workflows/build-apk.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/addulasaikiran-ops/spacejump1.0/build-apk.yml?branch=main&label=build&style=for-the-badge"></a>
   <img alt="Android 7.0 or newer" src="https://img.shields.io/badge/android-7.0%2B-3FB045?style=for-the-badge&logo=android&logoColor=white">
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-232552?style=for-the-badge"></a>
 </p>
@@ -53,8 +53,9 @@ are on the main branch and may be newer than the APK on the Releases page.
 
 **You need:**
 
-- An Android phone with **Android 11 or newer**. Check it in **Settings → About phone →
-  Android version**.
+- An Android phone with **Android 7.0 (Nougat) or newer**. Check it in **Settings → About phone →
+  Android version**. On Android 7–10, screenshot-based visual understanding is unavailable;
+  SpaceJump uses Accessibility screen information instead, so some tasks may be less reliable.
 - An **OpenRouter account with a little credit**. The AI model runs there, and you pay
   OpenRouter directly for what you use. [Getting started](#getting-started) shows how to get one.
 
@@ -153,8 +154,8 @@ is running.
 
 #### Notifications
 
-The first time you tap **Talk**, Android asks to allow notifications. Tap **Allow**. The
-notification is what lets SpaceJump keep listening while you use other apps.
+On Android 13 and newer, the first time you tap **Talk**, Android asks to allow notifications.
+Tap **Allow**. Android 7–12 do not show a separate notification permission prompt.
 
 ### 4. Save your key in the app
 
