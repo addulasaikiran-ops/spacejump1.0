@@ -44,7 +44,7 @@ phone. No computer and no cable needed.
 
 ## Download
 
-**[⬇ Download the latest APK](https://github.com/ManiraM-1/spacejump/releases/latest)**
+**[⬇ Download the latest APK](https://github.com/addulasaikiran-ops/spacejump1.0/releases/latest)**
 
 Open that link **on your phone**, scroll to **Assets**, and tap the file named
 `SpaceJump-<number>.apk`. This page always has the latest published build.
