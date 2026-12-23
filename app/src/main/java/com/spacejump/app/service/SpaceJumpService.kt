@@ -2,16 +2,16 @@ package com.spacejump.app.service
 
 import android.accessibilityservice.AccessibilityService
 import android.app.Notification
-import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.pm.ServiceInfo
 import android.media.AudioManager
 import android.os.SystemClock
+import android.os.Build
+import androidx.core.app.NotificationCompat
 import android.view.accessibility.AccessibilityEvent
 import com.spacejump.app.R
 import com.spacejump.app.agent.Pilot
@@ -77,7 +77,12 @@ class SpaceJumpService : AccessibilityService() {
         payments = PaymentApps.policy(this)
         instance = this
         SessionBus.serviceConnected.value = true
-        registerReceiver(stopReceiver, IntentFilter(ACTION_STOP), Context.RECEIVER_NOT_EXPORTED)
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(stopReceiver, IntentFilter(ACTION_STOP), Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("DEPRECATION")
+            registerReceiver(stopReceiver, IntentFilter(ACTION_STOP))
+        }
         if (protectedAppVisible()) turnOffAccess()
     }
 
@@ -283,7 +288,7 @@ class SpaceJumpService : AccessibilityService() {
         scope = null
         overlay?.hide()
         overlay = null
-        stopForeground(STOP_FOREGROUND_REMOVE)
+        if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE) else stopForeground(true)
         SessionBus.running.value = false
         SessionBus.status.value = AgentStatus.idle
         SessionBus.heard.value = ""
@@ -292,27 +297,31 @@ class SpaceJumpService : AccessibilityService() {
 
     private fun startForegroundNotice() {
         val manager = getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(
-            NotificationChannel(CHANNEL, getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW)
-        )
+        // Notification channels exist only on Android 8.0 (API 26) and newer.
+        if (Build.VERSION.SDK_INT >= 26) {
+            manager.createNotificationChannel(
+                android.app.NotificationChannel(
+                    CHANNEL, getString(R.string.channel_name), NotificationManager.IMPORTANCE_LOW
+                )
+            )
+        }
+        val flags = if (Build.VERSION.SDK_INT >= 23) PendingIntent.FLAG_IMMUTABLE else 0
         val open = PendingIntent.getActivity(
-            this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE
+            this, 0, Intent(this, MainActivity::class.java), flags
         )
         val stop = PendingIntent.getBroadcast(
-            this, 1, Intent(ACTION_STOP).setPackage(packageName), PendingIntent.FLAG_IMMUTABLE
+            this, 1, Intent(ACTION_STOP).setPackage(packageName), flags
         )
-        val notification = Notification.Builder(this, CHANNEL)
+        val notification = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_spacejump)
             .setContentTitle(getString(R.string.app_name))
             .setContentText(getString(R.string.notification_text))
             .setContentIntent(open)
             .setOngoing(true)
-            .addAction(Notification.Action.Builder(null, "Stop", stop).build())
+            .addAction(R.drawable.ic_stat_spacejump, "Stop", stop)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
             .build()
-        try {
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
-        } catch (e: Exception) {
-            SessionBus.add("Couldn't show the session notification: ${e.message}")
-        }
+        // The three-argument overload and microphone service type are API 29+ only.
+        startForeground(NOTIFICATION_ID, notification)
     }
 }
