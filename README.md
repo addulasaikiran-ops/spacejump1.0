@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/ManiraM-1/spacejump/releases/latest"><img alt="Download the latest APK" src="https://img.shields.io/badge/download-latest%20APK-9BEA2E?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="https://github.com/ManiraM-1/spacejump/actions/workflows/build-apk.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/ManiraM-1/spacejump/build-apk.yml?branch=main&label=build&style=for-the-badge"></a>
-  <img alt="Android 11 or newer" src="https://img.shields.io/badge/android-11%2B-3FB045?style=for-the-badge&logo=android&logoColor=white">
+  <img alt="Android 7.0 or newer" src="https://img.shields.io/badge/android-7.0%2B-3FB045?style=for-the-badge&logo=android&logoColor=white">
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-232552?style=for-the-badge"></a>
 </p>
 
