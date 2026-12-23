@@ -39,7 +39,7 @@ jobs:
             echo "SIGNING_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
             echo "Signing with the release key."
           else
-            echo "::warning::No signing secrets set, so this build is only checked, not published."
+            echo "::warning::No signing secrets set; the debug APK will still be uploaded."
           fi
 
       - name: Test and build
@@ -49,9 +49,20 @@ jobs:
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest assembleRelease --stacktrace
+          ./gradlew testDebugUnitTest assembleDebug assembleRelease --stacktrace
 
-      - name: Name the APK
+      # Debug APKs are automatically signed by Android Gradle Plugin and are suitable for
+      # installing/testing without configuring a private release keystore.
+      - name: Name the debug APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk "SpaceJump-debug-${{ github.run_number }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SpaceJump-debug-${{ github.run_number }}
+          path: SpaceJump-debug-${{ github.run_number }}.apk
+          if-no-files-found: error
+
+      - name: Name the release APK
         if: env.SIGNING_KEYSTORE_PATH != ''
         run: cp app/build/outputs/apk/release/app-release.apk "SpaceJump-${{ github.run_number }}.apk"
 
@@ -61,8 +72,7 @@ jobs:
           name: SpaceJump-${{ github.run_number }}
           path: SpaceJump-${{ github.run_number }}.apk
 
-      # Every push is tested and built. A release is published only when someone runs this
-      # workflow by hand on main with "publish" ticked.
+      # A release is published only when manually run on main with "publish" ticked.
       - name: Publish release
         if: env.SIGNING_KEYSTORE_PATH != '' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.publish
         uses: softprops/action-gh-release@v2
